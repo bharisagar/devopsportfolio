@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Devopsbatch10</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", type: "module" %>
+    
+    <style>
+      .flash-notice { background: #d1fae5; color: #065f46; padding: 1rem; margin: 1rem 0; border-radius: 0.5rem; }
+      .flash-alert { background: #fee2e2; color: #991b1b; padding: 1rem; margin: 1rem 0; border-radius: 0.5rem; }
+      .card { background: white; padding: 2rem; margin: 1rem 0; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+      .table { width: 100%; border-collapse: collapse; }
+      .table th, .table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+      .table th { background: #f9fafb; font-weight: 600; }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar" style="padding: 1rem 0; margin-bottom: 2rem;">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <%= link_to "Devopsbatch10", root_path, style: "font-size: 1.5rem; font-weight: bold; color: #4f46e5; text-decoration: none;" %>
+        </div>
+        
+        <div>
+          <% if user_signed_in? %>
+            <span style="margin-right: 1rem;">Welcome, <%= current_user.full_name %></span>
+            <span style="background: #e0e7ff; color: #4f46e5; padding: 0.25rem 0.5rem; border-radius: 9999px; font-size: 0.875rem; margin-right: 1rem;">
+              <%= current_user.role.titleize %>
+            </span>
+            
+            <% if current_user.admin? %>
+              <%= link_to "Dashboard", admin_dashboard_path, class: "btn btn-primary", style: "margin-right: 0.5rem;" %>
+            <% else %>
+              <%= link_to "My Assignments", student_assignments_path, class: "btn btn-primary", style: "margin-right: 0.5rem;" %>
+            <% end %>
+            
+            <%= link_to 'Logout', destroy_user_session_path, method: :delete, class: "btn btn-secondary", data: { turbo: false } %>
+          <% else %>
+            <%= link_to "Login", new_user_session_path, class: "btn btn-primary", style: "margin-right: 0.5rem;" %>
+            <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-secondary" %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <% flash.each do |type, message| %>
+        <div class="flash-<%= type %>">
+          <%= message %>
+        </div>
+      <% end %>
+      
+      <%= yield %>
+    </main>
+  </body>
+</html>

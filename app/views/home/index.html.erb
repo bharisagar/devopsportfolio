@@ -1,0 +1,13 @@
+<div class="text-center py-16">
+  <h1 class="text-4xl font-bold text-gray-900 mb-4">Welcome to Devopsbatch10</h1>
+  <p class="text-xl text-gray-600 mb-8">Student Assignment Management System</p>
+  
+  <% unless user_signed_in? %>
+    <div class="space-x-4">
+      <%= link_to "Get Started", new_user_registration_path, 
+          class: "bg-indigo-500 hover:bg-indigo-600 text-white px-8 py-3 rounded-md text-lg font-semibold transition duration-200" %>
+      <%= link_to "Login", new_user_session_path, 
+          class: "bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-md text-lg font-semibold transition duration-200" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,290 @@
+<% content_for :title, "New Assignment" %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header Section -->
+    <div class="mb-8">
+      <div class="flex items-center mb-6">
+        <%= link_to assignments_path, class: "inline-flex items-center text-indigo-600 hover:text-indigo-800 transition-colors duration-200" do %>
+          Back to Assignments
+        <% end %>
+      </div>
+      
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-900 mb-3">Submit New Assignment</h1>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Upload your assignment with content, files, or external links. Ensure all required fields are completed before submission.</p>
+      </div>
+    </div>
+
+    <!-- Main Form -->
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+      <!-- Form Header -->
+      <div class="bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-6">
+        <h2 class="text-xl font-semibold text-white">Assignment Details</h2>
+        <p class="text-indigo-100 mt-1">Fill in the information below to submit your assignment</p>
+      </div>
+
+      <!-- Form Body -->
+      <%= form_with model: @assignment, local: true, multipart: true, class: "p-8 space-y-8" do |form| %>
+        <!-- Error Display -->
+        <% if @assignment.errors.any? %>
+          <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r-lg">
+            <div class="flex">
+              <div class="flex-shrink-0">
+              </div>
+              <div class="ml-3">
+                <h3 class="text-sm font-medium text-red-800">There were <%= pluralize(@assignment.errors.count, "error") %> with your submission</h3>
+                <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
+                  <% @assignment.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <!-- Basic Information -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="lg:col-span-2">
+            <%= form.label :title, class: "block text-sm font-semibold text-gray-700 mb-2" do %>
+              Assignment Title <span class="text-red-500">*</span>
+            <% end %>
+            <%= form.text_field :title, required: true,
+                class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200 #{'border-red-300' if @assignment.errors[:title].any?}",
+                placeholder: "Enter a descriptive title for your assignment" %>
+            <% if @assignment.errors[:title].any? %>
+              <p class="mt-1 text-sm text-red-600"><%= @assignment.errors[:title].first %></p>
+            <% end %>
+          </div>
+
+          <div class="lg:col-span-2">
+            <%= form.label :description, class: "block text-sm font-semibold text-gray-700 mb-2" %>
+            <%= form.text_area :description, rows: 3,
+                class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200",
+                placeholder: "Brief description of your assignment (optional)" %>
+          </div>
+
+          <div>
+            <%= form.label :status, class: "block text-sm font-semibold text-gray-700 mb-2" %>
+            <%= form.select :status, 
+                options_for_select([
+                  ['📋 Pending', 'pending'],
+                  ['⚡ In Progress', 'in_progress'],
+                  ['✅ Completed', 'completed']
+                ], @assignment.status || 'pending'), 
+                {},
+                { class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200" } %>
+          </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="border-t pt-8">
+          <h3 class="text-lg font-semibold text-gray-900 mb-4">Assignment Content</h3>
+          <p class="text-sm text-gray-600 mb-6">You must provide at least one of the following: written content, file upload, or external link.</p>
+          
+          <div class="space-y-6">
+            <!-- Text Content -->
+            <div>
+              <%= form.label :content, class: "block text-sm font-semibold text-gray-700 mb-2" do %>
+                <span class="flex items-center">
+                  Written Content
+                </span>
+              <% end %>
+              <%= form.text_area :content, rows: 8,
+                  class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200",
+                  placeholder: "Write your assignment content here. You can include explanations, answers, or any text-based submission..." %>
+            </div>
+
+            <!-- File Upload Section -->
+            <div>
+              <%= form.label :assignment_file, class: "block text-sm font-semibold text-gray-700 mb-2" do %>
+                <span class="flex items-center">
+                  File Upload
+                </span>
+              <% end %>
+              
+              <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-indigo-500 hover:bg-gray-50 transition-colors duration-200">
+                <h4 class="text-lg font-medium text-gray-900 mb-2">Upload your assignment file</h4>
+                <p class="text-sm text-gray-600 mb-4">Choose a file to upload</p>
+                <%= form.file_field :assignment_file, 
+                    accept: ".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png",
+                    class: "block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 transition-colors duration-200" %>
+                <p class="text-xs text-gray-500 mt-2">
+                  Supports: PDF, DOC, DOCX, TXT, JPG, PNG (Max: 10MB)
+                </p>
+              </div>
+              <% if @assignment.errors[:assignment_file].any? %>
+                <p class="mt-1 text-sm text-red-600"><%= @assignment.errors[:assignment_file].first %></p>
+              <% end %>
+            </div>
+
+            <!-- External Links -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <%= form.label :file_url, class: "block text-sm font-semibold text-gray-700 mb-2" do %>
+                  <span class="flex items-center">
+                    File URL
+                  </span>
+                <% end %>
+                <%= form.url_field :file_url,
+                    class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200",
+                    placeholder: "https://drive.google.com/file/..." %>
+                <p class="text-xs text-gray-500 mt-1">Link to Google Drive, Dropbox, etc.</p>
+              </div>
+
+              <div>
+                <%= form.label :link_url, class: "block text-sm font-semibold text-gray-700 mb-2" do %>
+                  <span class="flex items-center">
+                    Project URL
+                  </span>
+                <% end %>
+                <%= form.url_field :link_url,
+                    class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200",
+                    placeholder: "https://github.com/username/repo" %>
+                <p class="text-xs text-gray-500 mt-1">Link to GitHub, website, or project</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Base validation error -->
+          <% if @assignment.errors[:base].any? %>
+            <div class="mt-4 p-3 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-lg">
+              <p class="text-sm text-yellow-800">
+                <%= @assignment.errors[:base].first %>
+              </p>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Submit Section -->
+        <div class="border-t pt-8">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center space-y-4 sm:space-y-0">
+            <div class="text-sm text-gray-600">
+              <span class="text-red-500">*</span> Required fields
+            </div>
+            
+            <div class="flex space-x-4">
+              <%= link_to "Cancel", assignments_path, 
+                  class: "px-6 py-3 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition-colors duration-200" %>
+              <%= form.submit "Submit Assignment", 
+                  class: "px-8 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold rounded-lg hover:from-indigo-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg",
+                  data: { disable_with: "Submitting..." } %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Help Section -->
+    <div class="mt-8 bg-blue-50 rounded-lg p-6">
+      <h3 class="text-lg font-semibold text-blue-900 mb-3">💡 Submission Guidelines</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-blue-800">
+        <div>
+          <h4 class="font-medium mb-2">File Requirements:</h4>
+          <ul class="space-y-1 list-disc list-inside">
+            <li>Maximum file size: 10MB</li>
+            <li>Supported formats: PDF, DOC, DOCX, TXT, JPG, PNG</li>
+            <li>Ensure files are properly named</li>
+            <li>Files will be scanned for security</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-medium mb-2">Content Guidelines:</h4>
+          <ul class="space-y-1 list-disc list-inside">
+            <li>Provide at least one form of content</li>
+            <li>Use clear and descriptive titles</li>
+            <li>Check all links work properly</li>
+            <li>Review your submission before submitting</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="mt-4 p-4 bg-blue-100 rounded-lg">
+        <p class="text-sm text-blue-900">
+          <strong>Need Help?</strong> If you're having trouble submitting your assignment, please contact your instructor or the support team.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add some custom styling for file inputs -->
+<style>
+  .file-input-custom::file-selector-button {
+    background: linear-gradient(to right, #6366f1, #8b5cf6);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .file-input-custom::file-selector-button:hover {
+    background: linear-gradient(to right, #4f46e5, #7c3aed);
+    transform: scale(1.05);
+  }
+</style>
+
+<script>
+  // Add some client-side validation feedback
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const titleInput = document.querySelector('#assignment_title');
+    const contentTextarea = document.querySelector('#assignment_content');
+    const fileInput = document.querySelector('#assignment_assignment_file');
+    const fileUrlInput = document.querySelector('#assignment_file_url');
+    const linkUrlInput = document.querySelector('#assignment_link_url');
+    
+    // Real-time title validation
+    if (titleInput) {
+      titleInput.addEventListener('input', function() {
+        const value = this.value.trim();
+        if (value.length < 3) {
+          this.classList.add('border-red-300');
+        } else {
+          this.classList.remove('border-red-300');
+          this.classList.add('border-green-300');
+        }
+      });
+    }
+    
+    // File size validation
+    if (fileInput) {
+      fileInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file && file.size > 10 * 1024 * 1024) {
+          alert('File size must be less than 10MB');
+          this.value = '';
+        }
+      });
+    }
+    
+    // Form submission validation
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        const title = titleInput?.value.trim();
+        const content = contentTextarea?.value.trim();
+        const hasFile = fileInput?.files.length > 0;
+        const fileUrl = fileUrlInput?.value.trim();
+        const linkUrl = linkUrlInput?.value.trim();
+        
+        if (!title) {
+          e.preventDefault();
+          alert('Please enter a title for your assignment');
+          titleInput?.focus();
+          return;
+        }
+        
+        if (!content && !hasFile && !fileUrl && !linkUrl) {
+          e.preventDefault();
+          alert('Please provide at least one form of content (text, file, or link)');
+          contentTextarea?.focus();
+          return;
+        }
+      });
+    }
+  });
+</script>

@@ -1,0 +1,70 @@
+<div class="mb-8">
+  <div class="flex items-center mb-4">
+    <%= link_to admin_dashboard_path, class: "text-indigo-600 hover:text-indigo-800 mr-4" do %>
+      <svg class="w-5 h-5 inline" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M7.707 14.707a1 1 0 01-1.414 0L2.586 11H17a1 1 0 110 2H2.586l3.707 3.707a1 1 0 01-1.414 1.414l-5.414-5.414a1 1 0 010-1.414l5.414-5.414a1 1 0 011.414 1.414L2.586 9H17a1 1 0 110 2H7.707z" clip-rule="evenodd"></path>
+      </svg>
+      Back to Dashboard
+    <% end %>
+  </div>
+  
+  <h1 class="text-3xl font-bold text-gray-900 mb-2">
+    <%= @student.full_name %>'s Assignments
+  </h1>
+  <p class="text-gray-600">View all assignments submitted by this student</p>
+</div>
+
+<% if @assignments.any? %>
+  <div class="grid gap-6">
+    <% @assignments.each do |assignment| %>
+      <div class="bg-white rounded-lg shadow-md p-6 border-l-4 <%= assignment_border_color(assignment.status) %>">
+        <div class="flex justify-between items-start mb-4">
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2"><%= assignment.title %></h3>
+            <% if assignment.description.present? %>
+              <p class="text-gray-600 mb-3"><%= assignment.description %></p>
+            <% end %>
+            
+            <% if assignment.content.present? %>
+              <div class="mb-3">
+                <h4 class="text-sm font-medium text-gray-700 mb-1">Content:</h4>
+                <div class="bg-gray-50 p-3 rounded text-sm">
+                  <%= simple_format(assignment.content) %>
+                </div>
+              </div>
+            <% end %>
+            
+            <% if assignment.file_url.present? %>
+              <div class="mb-3">
+                <h4 class="text-sm font-medium text-gray-700 mb-1">File:</h4>
+                <%= link_to assignment.file_url, assignment.file_url, target: "_blank", 
+                    class: "text-indigo-600 hover:text-indigo-800 underline" %>
+              </div>
+            <% end %>
+            
+            <% if assignment.link_url.present? %>
+              <div class="mb-3">
+                <h4 class="text-sm font-medium text-gray-700 mb-1">Link:</h4>
+                <%= link_to assignment.link_url, assignment.link_url, target: "_blank", 
+                    class: "text-indigo-600 hover:text-indigo-800 underline" %>
+              </div>
+            <% end %>
+            
+            <div class="flex items-center space-x-4 text-sm text-gray-500">
+              <span>Submitted: <%= assignment.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+              <span class="px-2 py-1 rounded-full text-xs font-medium <%= status_badge_class(assignment.status) %>">
+                <%= assignment.status.titleize %>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="text-center py-12">
+    <div class="text-gray-500 text-6xl mb-4">📝</div>
+    <h3 class="text-lg font-medium text-gray-900 mb-2">No assignments submitted</h3>
+    <p class="text-gray-600">This student hasn't submitted any assignments yet</p>
+  </div>
+<% end %>

@@ -1,0 +1,210 @@
+<div class="flex justify-between items-center mb-8">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">My Assignments</h1>
+    <p class="text-gray-600">Manage and track your assignment submissions</p>
+  </div>
+  <%= link_to "New Assignment", new_assignment_path, 
+      class: "bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-2 rounded-md font-semibold transition duration-200" %>
+</div>
+
+<% if @assignments.any? %>
+  <div class="bg-white rounded-lg shadow-md overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Title
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Description
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Status
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Attachments
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Date
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <% @assignments.each do |assignment| %>
+          <tr class="hover:bg-gray-50 transition-colors duration-200">
+            
+            <!-- Title Column -->
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm font-medium text-gray-900">
+                <%= assignment.title %>
+              </div>
+              <% if assignment.content.present? %>
+                <div class="text-xs text-gray-500 mt-1">
+                  Content: <%= truncate(strip_tags(assignment.content), length: 50) %>
+                </div>
+              <% end %>
+            </td>
+
+            <!-- Description Column -->
+            <td class="px-6 py-4">
+              <% if assignment.description.present? %>
+                <div class="text-sm text-gray-900 max-w-xs">
+                  <%= truncate(assignment.description, length: 80) %>
+                </div>
+              <% else %>
+                <div class="text-sm text-gray-400 italic">
+                  No description
+                </div>
+              <% end %>
+            </td>
+
+            <!-- Status Column -->
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full <%= assignment_status_color(assignment.status) %>">
+                <%= assignment.status.humanize %>
+              </span>
+            </td>
+
+            <!-- Attachments Column -->
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="space-y-1">
+                <% if assignment.assignment_file.attached? %>
+                  <div class="text-xs text-blue-600 font-medium">
+                    📎 <%= assignment.assignment_file.filename %>
+                  </div>
+                <% end %>
+                
+                <% if assignment.file_url.present? %>
+                  <div class="text-xs text-green-600 font-medium">
+                    🔗 External File
+                  </div>
+                <% end %>
+                
+                <% if assignment.link_url.present? %>
+                  <div class="text-xs text-purple-600 font-medium">
+                    🚀 Project Link
+                  </div>
+                <% end %>
+                
+                <% unless assignment.assignment_file.attached? || assignment.file_url.present? || assignment.link_url.present? %>
+                  <div class="text-xs text-gray-400">
+                    No attachments
+                  </div>
+                <% end %>
+              </div>
+            </td>
+
+            <!-- Date Column -->
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm text-gray-900">
+                <%= assignment.created_at.strftime("%b %d, %Y") %>
+              </div>
+              <div class="text-xs text-gray-500">
+                <%= assignment.created_at.strftime("%I:%M %p") %>
+              </div>
+            </td>
+
+            <!-- Actions Column -->
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <div class="space-x-3">
+                <%= link_to "View", assignment_path(assignment), 
+                    class: "text-indigo-600 hover:text-indigo-900" %>
+                <%= link_to "Edit", edit_assignment_path(assignment), 
+                    class: "text-green-600 hover:text-green-900" %>
+                <%= link_to "Delete", assignment_path(assignment), 
+                    method: :delete,
+                    data: { confirm: "Are you sure you want to delete this assignment?" },
+                    class: "text-red-600 hover:text-red-900" %>
+              </div>
+            </td>
+
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Table Footer -->
+  <div class="mt-6 bg-white px-6 py-3 rounded-lg shadow-md">
+    <div class="flex justify-between items-center">
+      <div class="text-sm text-gray-500">
+        Showing <%= @assignments.count %> assignment<%= 's' if @assignments.count != 1 %> total
+      </div>
+      <div class="text-sm text-gray-500">
+        Last updated: <%= Time.current.strftime("%B %d, %Y at %I:%M %p") %>
+      </div>
+    </div>
+  </div>
+
+<% else %>
+  <!-- Empty State -->
+  <div class="bg-white rounded-lg shadow-md">
+    <div class="text-center py-16">
+      <div class="max-w-md mx-auto">
+        <h3 class="text-xl font-medium text-gray-900 mb-2">No assignments submitted yet</h3>
+        <p class="text-gray-500 mb-8">Get started by creating and submitting your first assignment.</p>
+        <%= link_to "Create Your First Assignment", new_assignment_path, 
+            class: "bg-indigo-500 hover:bg-indigo-600 text-white px-8 py-3 rounded-md font-semibold transition duration-200 inline-block" %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<!-- Responsive table styles -->
+<style>
+  @media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+      display: block;
+    }
+    
+    thead tr {
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+    }
+    
+    tr {
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    
+    td {
+      border: none;
+      position: relative;
+      padding-left: 50% !important;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+    
+    td:before {
+      content: attr(data-label) ": ";
+      position: absolute;
+      left: 6px;
+      width: 45%;
+      padding-right: 10px;
+      white-space: nowrap;
+      font-weight: bold;
+      color: #374151;
+    }
+  }
+</style>
+
+<!-- Add data labels for mobile responsiveness -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const headers = ['Title', 'Description', 'Status', 'Attachments', 'Date', 'Actions'];
+    const rows = document.querySelectorAll('tbody tr');
+    
+    rows.forEach(row => {
+      const cells = row.querySelectorAll('td');
+      cells.forEach((cell, index) => {
+        cell.setAttribute('data-label', headers[index]);
+      });
+    });
+  });
+</script>

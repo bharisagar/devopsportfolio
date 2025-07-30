@@ -1,0 +1,92 @@
+<!-- In your assignment show view -->
+<div class="bg-white rounded-lg shadow-md p-6">
+  <div class="flex justify-between items-start mb-4">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900 mb-2"><%= @assignment.title %></h1>
+      <% if @assignment.description.present? %>
+        <p class="text-gray-600 mb-4"><%= @assignment.description %></p>
+      <% end %>
+      
+      <div class="flex items-center space-x-4 text-sm text-gray-500">
+        <span class="flex items-center">
+          <%= @assignment.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+        </span>
+        <span class="px-2 py-1 rounded-full text-xs font-medium <%= assignment_status_color(@assignment.status) %>">
+          <%= @assignment.status.humanize %>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <% if @assignment.content.present? %>
+    <div class="mb-6">
+      <h3 class="text-lg font-semibold text-gray-900 mb-3">Assignment Content</h3>
+      <div class="bg-gray-50 rounded-lg p-4">
+        <p class="text-gray-700 whitespace-pre-wrap"><%= @assignment.content %></p>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Attachments -->
+  <% if @assignment.assignment_file.attached? || @assignment.file_url.present? || @assignment.link_url.present? %>
+    <div class="mb-6">
+      <h3 class="text-lg font-semibold text-gray-900 mb-3">Attachments & Links</h3>
+      <div class="space-y-3">
+        
+        <!-- Uploaded File -->
+        <% if @assignment.assignment_file.attached? %>
+          <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+            <div class="flex-1">
+              <p class="font-medium text-gray-900"><%= @assignment.assignment_file.filename %></p>
+              <p class="text-sm text-gray-500">
+                <%= number_to_human_size(@assignment.assignment_file.byte_size) %> • 
+                <%= @assignment.assignment_file.content_type %>
+              </p>
+            </div>
+            <%= link_to rails_blob_path(@assignment.assignment_file, disposition: "attachment"), 
+                class: "ml-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors duration-200" do %>
+              Download
+            <% end %>
+          </div>
+        <% end %>
+
+        <!-- File URL -->
+        <% if @assignment.file_url.present? %>
+          <div class="flex items-center p-3 bg-green-50 rounded-lg">
+            <div class="flex-1">
+              <p class="font-medium text-gray-900">External File</p>
+              <p class="text-sm text-gray-500">Link to external file or document</p>
+            </div>
+            <%= link_to @assignment.file_url, target: "_blank", 
+                class: "ml-4 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors duration-200" do %>
+              Open File
+            <% end %>
+          </div>
+        <% end %>
+
+        <!-- Project URL -->
+        <% if @assignment.link_url.present? %>
+          <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+            <div class="flex-1">
+              <p class="font-medium text-gray-900">Project Link</p>
+              <p class="text-sm text-gray-500">Link to project, repository, or website</p>
+            </div>
+            <%= link_to @assignment.link_url, target: "_blank", 
+                class: "ml-4 px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors duration-200" do %>
+              View Project
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Actions -->
+  <div class="flex space-x-4 pt-4 border-t">
+    <%= link_to "Edit Assignment", edit_assignment_path(@assignment), 
+        class: "px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors duration-200" %>
+    <%= link_to "Back to Assignments", assignments_path, 
+        class: "px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors duration-200" %>
+  </div>
+</div>

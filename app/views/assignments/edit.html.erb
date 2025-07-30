@@ -1,0 +1,70 @@
+<div class="mb-8">
+  <div class="flex items-center mb-4">
+    <%= link_to assignment_path(@assignment), class: "text-indigo-600 hover:text-indigo-800 mr-4" do %>
+      <svg class="w-5 h-5 inline" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M7.707 14.707a1 1 0 01-1.414 0L2.586 11H17a1 1 0 110 2H2.586l3.707 3.707a1 1 0 01-1.414 1.414l-5.414-5.414a1 1 0 010-1.414l5.414-5.414a1 1 0 011.414 1.414L2.586 9H17a1 1 0 110 2H7.707z" clip-rule="evenodd"></path>
+      </svg>
+      Back to Assignment
+    <% end %>
+  </div>
+  
+  <h1 class="text-3xl font-bold text-gray-900 mb-2">Edit Assignment</h1>
+  <p class="text-gray-600">Update your assignment details</p>
+</div>
+
+<div class="bg-white rounded-lg shadow-md p-6">
+  <%= form_with model: @assignment, local: true, class: "space-y-6" do |form| %>
+    <% if @assignment.errors.any? %>
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+        <h4 class="font-bold mb-2"><%= pluralize(@assignment.errors.count, "error") %> prohibited this assignment from being saved:</h4>
+        <ul class="list-disc list-inside">
+          <% @assignment.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :title, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_field :title, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" %>
+    </div>
+
+    <div>
+      <%= form.label :description, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_area :description, rows: 3, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" %>
+    </div>
+
+    <div>
+      <%= form.label :content, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_area :content, rows: 6, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" %>
+    </div>
+
+    <div>
+      <%= form.label :file_url, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.url_field :file_url, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" %>
+    </div>
+
+    <div>
+      <%= form.label :link_url, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.url_field :link_url, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" %>
+    </div>
+
+    <div>
+      <%= form.label :status, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.select :status, 
+          options_for_select([
+            ['Pending', 'pending'],
+            ['In Progress', 'in_progress'],
+            ['Completed', 'completed']
+          ], @assignment.status), 
+          {}, 
+          { class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" } %>
+    </div>
+
+    <div class="flex space-x-4">
+      <%= form.submit "Update Assignment", class: "bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-2 rounded-md font-semibold transition duration-200" %>
+      <%= link_to "Cancel", assignment_path(@assignment), class: "bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-md font-semibold transition duration-200" %>
+    </div>
+  <% end %>
+</div>

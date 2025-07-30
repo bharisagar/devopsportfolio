@@ -1,0 +1,11 @@
+<%# params: color (blue/green/purple), icon (user/clipboard/check), label, value %>
+<div class="bg-white rounded-xl shadow p-5 flex items-center gap-4">
+  <div class="p-3 rounded-full bg-<%= color %>-100 text-<%= color %>-600">
+    <%# You can replace this with Heroicons if installed %>
+
+  </div>
+  <div>
+    <p class="text-sm text-gray-500"><%= label %></p>
+    <p class="text-2xl font-bold text-gray-900"><%= value %></p>
+  </div>
+</div>

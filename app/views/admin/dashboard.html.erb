@@ -1,0 +1,38 @@
+<div class="mb-10">
+  <h1 class="text-4xl font-extrabold text-gray-900 mb-2">Admin Dashboard</h1>
+  <p class="text-lg text-gray-600">Manage students and monitor assignment progress efficiently</p>
+</div>
+
+<!-- Statistic Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+  <%= render partial: "admin/stat_card", locals: { color: "blue", icon: "user", label: "Total Students", value: @total_students } %>
+  <%= render partial: "admin/stat_card", locals: { color: "green", icon: "clipboard", label: "Total Assignments", value: @total_assignments } %>
+  <%= render partial: "admin/stat_card", locals: { color: "purple", icon: "check", label: "Completed", value: @completed_assignments } %>
+</div>
+
+<h2>Registered Students</h2>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Mobile</th>
+      <th>Status</th>
+      <th>Completed</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @students.each do |student| %>
+      <tr>
+        <td><%= "#{student.first_name} #{student.last_name}" %></td>
+        <td><%= student.mobile_number %></td>
+        <td><%= student.assignments.any? ? 'Active' : 'Inactive' %></td>
+        <td><%= student.assignments.completed.count %></td>
+        <td>
+          <%= link_to 'View Assignments', admin_student_assignments_path(student), class: "btn btn-sm btn-primary" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
