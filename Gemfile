@@ -22,7 +22,7 @@ gem 'diff-lcs', '1.6.2'
 gem 'mini_magick', '5.3.0'
 gem 'rspec-support', '3.13.4'
 gem 'tilt', '2.6.1'
-gem 'factory_bot', '6.5.4'
+gem 'factory_bot', '6.5.5'
 
 
 group :development, :test do

@@ -100,7 +100,7 @@ GEM
       activesupport (>= 3.0.0)
     erb (5.0.2)
     erubi (1.13.1)
-    factory_bot (6.5.4)
+    factory_bot (6.5.5)
       activesupport (>= 6.1.0)
     factory_bot_rails (6.5.0)
       factory_bot (~> 6.5)
@@ -325,7 +325,7 @@ DEPENDENCIES
   devise
   diff-lcs (= 1.6.2)
   enum_help (~> 0.0.19)
-  factory_bot (= 6.5.4)
+  factory_bot (= 6.5.5)
   factory_bot_rails
   ffi (= 1.17.2)
   image_processing (~> 1.2)
