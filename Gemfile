@@ -19,7 +19,7 @@ gem "tailwindcss-rails"
 gem 'tailwindcss-ruby'  # Remove platform specification or use :ruby
 gem 'ffi', '1.17.2'               # Remove platform specification or use :ruby
 gem 'diff-lcs', '1.6.2'
-gem 'mini_magick', '5.3.0'
+gem 'mini_magick', '5.3.1'
 gem 'rspec-support', '3.13.4'
 gem 'tilt', '2.6.1'
 gem 'factory_bot', '6.5.4'
